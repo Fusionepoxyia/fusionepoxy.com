@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fusion Epoxy - La pura química</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --blue: #033f7a;
+    --blue-dark: #022d58;
+    --blue-light: #0a52a0;
+    --red: #ff0110;
+    --black: #0a0a0a;
+    --gray-metal: #1e2124;
+    --gray-mid: #2c2f33;
+    --white: #ffffff;
+    --cyan: #0d8fd4;
+    --gold: #c8a84b;
+    --green-marine: #0a3d2e;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: #033f7a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3rem;
+    height: 70px;
+    border-bottom: 2px solid rgba(255,255,255,0.08);
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .nav-logo-box {
+    background: var(--blue);
+    border: 2px solid var(--white);
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+  .nav-logo-box span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+  .nav-logo-box span em {
+    color: var(--red);
+    font-style: normal;
+  }
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  nav ul li a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    opacity: 0.9;
+    position: relative;
+    padding-bottom: 4px;
+    transition: opacity 0.2s;
+  }
+  nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    right: 50%;
+    height: 2px;
+    background: var(--red);
+    transition: left 0.3s ease, right 0.3s ease;
+  }
+  nav ul li a:hover { opacity: 1; }
+  nav ul li a:hover::after {
+    left: 0;
+    right: 0;
+  }
+  .nav-mr-epoxy {
+    background: var(--red);
+    color: var(--white) !important;
+    padding: 8px 20px !important;
+    border-radius: 50px;
+    font-weight: 700 !important;
+    letter-spacing: 1px;
+    font-size: 0.85rem !important;
+    opacity: 1 !important;
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s !important;
+    box-shadow: 0 0 12px rgba(255, 1, 16, 0.3);
+    animation: mrepoxy-pulse 2.5s ease-in-out infinite;
+  }
+  .nav-mr-epoxy::after { display: none !important; }
+  .nav-mr-epoxy:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 1, 16, 0.5);
+    background: #e00010;
+  }
+  @keyframes mrepoxy-pulse {
+    0%, 100% { box-shadow: 0 0 12px rgba(255, 1, 16, 0.3); }
+    50% { box-shadow: 0 0 20px rgba(255, 1, 16, 0.5); }
+  }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 70px;
+  }
+  .hero-video-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .hero-video-bg iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 177.78vh;
+    height: 100vh;
+    min-width: 100%;
+    min-height: 56.25vw;
+    transform: translate(-50%, -50%);
+    border: none;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      160deg,
+      rgba(3,63,122,0.72) 0%,
+      rgba(0,0,0,0.5) 60%,
+      rgba(0,0,0,0.65) 100%
+    );
+  }
+  .hero-content {
+    position: relative;
+    text-align: center;
+    z-index: 2;
+    padding: 0 2rem;
+  }
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 0.95;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 span { color: var(--red); }
+  .hero-sub {
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 3rem;
+  }
+  .hero-scroll {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* INTRO BRAND */
+  .brand-intro {
+    background: var(--blue);
+    padding: 5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+  .brand-logo-large {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+  .brand-logo-large span { color: var(--red); }
+  .brand-tagline {
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    max-width: 500px;
+  }
+
+  /* MINI BANNER LÍNEAS DE PRODUCTO */
+  .lineas-banner {
+    background: var(--blue);
+    padding: 6rem 3rem 5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .lineas-banner::before {
+    content: 'PRODUCTO';
+    position: absolute;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18vw;
+    font-weight: 900;
+    color: rgba(255,255,255,0.04);
+    text-transform: uppercase;
+    letter-spacing: -4px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+  }
+  .lineas-banner-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+  .lineas-pre {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+  .lineas-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(4rem, 10vw, 8rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.9;
+    color: var(--white);
+    letter-spacing: -2px;
+    overflow: hidden;
+  }
+  .lineas-title .slide-left,
+  .lineas-title .slide-right {
+    display: block;
+    will-change: transform, opacity;
+  }
+  .lineas-title .slide-left {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  .lineas-title .slide-right {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  .lineas-title em {
+    font-style: normal;
+    color: var(--red);
+    -webkit-text-stroke: 0px;
+  }
+  .lineas-line {
+    width: 60px;
+    height: 3px;
+    background: var(--red);
+    margin-top: 0.5rem;
+    will-change: transform, opacity;
+    transform: scaleX(0);
+    opacity: 0;
+  }
+
+  /* PRODUCT SPLITS */
+  .product-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 90vh;
+  }
+  .product-section.reverse { direction: rtl; }
+  .product-section.reverse > * { direction: ltr; }
+
+  .product-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-info::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    pointer-events: none;
+  }
+
+  /* EPOXY UNO */
+  .uno .product-info { background: var(--blue); }
+  .uno .product-info::after { background: var(--white); }
+  .uno .product-video { background: var(--blue-dark); }
+
+  /* EPOXY LIQUIDO */
+  .liquido .product-info { background: #0a2a5e; }
+  .liquido .product-info::after { background: var(--cyan); }
+  .liquido .product-video { background: #040d1a; }
+
+  /* EPOXY ACERO */
+  .acero .product-info { background: var(--gray-metal); }
+  .acero .product-info::after { background: #aaa; }
+  .acero .product-video { background: #0a0b0c; }
+
+  /* EPOXY ESPECIALES */
+  .especiales .product-info { background: #0d1f0f; }
+  .especiales .product-info::after { background: #2ecc71; }
+  .especiales .product-video { background: #060f07; }
+
+  /* EPOXY ART */
+  .art .product-info { background: #1a0a2e; }
+  .art .product-info::after { background: var(--gold); }
+  .art .product-video { background: #0a0612; }
+
+  .product-line-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 1rem;
+  }
+
+  .product-logo {
+    margin-bottom: 1rem;
+  }
+  .product-logo .line1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--red);
+    display: block;
+  }
+  .product-logo .line1 .badge {
+    background: var(--red);
+    color: var(--white);
+    padding: 0 10px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .product-logo .line2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.9;
+    color: var(--white);
+    display: block;
+    letter-spacing: -1px;
+  }
+
+  .product-subtitle {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+
+  .product-desc {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.8);
+    max-width: 440px;
+    margin-bottom: 2rem;
+  }
+
+  .product-specs {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+  .spec {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .spec-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+  }
+  .spec-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .product-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .tag {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 2px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .product-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+    padding-bottom: 4px;
+    border-bottom: 2px solid rgba(255,255,255,0.3);
+    width: fit-content;
+    transition: border-color 0.2s, gap 0.2s;
+  }
+  .product-cta:hover { border-color: var(--red); gap: 0.8rem; color: var(--white); }
+
+  /* VIDEO PANEL */
+  .product-video {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .video-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 3rem;
+  }
+  .play-btn {
+    width: 72px; height: 72px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .play-btn::before {
+    content: '';
+    width: 0; height: 0;
+    border-style: solid;
+    border-width: 12px 0 12px 20px;
+    border-color: transparent transparent transparent rgba(255,255,255,0.7);
+    margin-left: 4px;
+  }
+  .play-btn:hover {
+    border-color: rgba(255,255,255,0.8);
+    transform: scale(1.05);
+  }
+  .video-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+  }
+  .video-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+  }
+  .video-cell {
+    background: rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.05);
+    cursor: pointer;
+    min-height: 200px;
+  }
+  .video-cell iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: 100%;
+    width: 177.78%;
+    min-width: 100%;
+    min-height: 56.25%;
+    transform: translate(-50%, -50%);
+    border: none;
+    pointer-events: none;
+  }
+  .video-cell-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 50%);
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    padding: 1rem;
+  }
+  .video-cell:hover { background: rgba(255,255,255,0.06); }
+  .video-cell-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+  }
+
+  /* DIVIDER */
+  .line-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  }
+
+  /* STATS BAR TICKER */
+  .stats-bar {
+    background: #022d58;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    overflow: hidden;
+    padding: 0;
+    position: relative;
+  }
+  .stats-bar::before,
+  .stats-bar::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 120px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .stats-bar::before {
+    left: 0;
+    background: linear-gradient(90deg, #022d58, transparent);
+  }
+  .stats-bar::after {
+    right: 0;
+    background: linear-gradient(-90deg, #022d58, transparent);
+  }
+  .stats-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: ticker 30s linear infinite;
+    padding: 1.8rem 0;
+    gap: 0;
+    will-change: transform;
+  }
+  .stats-track:hover { animation-play-state: paused; }
+  @keyframes ticker {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .stat {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    padding: 0 3.5rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .stat-num {
+    display: flex;
+    align-items: center;
+  }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .stat-num span { color: var(--red); }
+  .stat-desc {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.4;
+    flex-shrink: 0;
+  }
+  .stat-separator {
+    width: 8px;
+    height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin: 0 1rem;
+  }
+
+  /* FOOTER CTA */
+  .footer-cta {
+    background: var(--blue);
+    padding: 5rem 3rem;
+    text-align: center;
+  }
+  .footer-cta h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .footer-cta p {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 2.5rem;
+  }
+  .btn-cta {
+    display: inline-block;
+    background: var(--white);
+    color: var(--blue);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 14px 40px;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: transform 0.2s;
+  }
+  .btn-cta:hover { transform: translateY(-2px); }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* PRODUCT NUMBER */
+  .product-number {
+    position: absolute;
+    bottom: 2rem; right: 3rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 6rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* PARALLAX */
+  .hero-content {
+    will-change: transform;
+  }
+  .parallax-slow { will-change: transform; }
+  .parallax-fast { will-change: transform; }
+
+  /* BRAND LOGO 3D ROTATION */
+  .brand-intro {
+    perspective: 1200px;
+  }
+  .brand-logo-3d {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: transform 0.8s ease, opacity 0.8s ease;
+  }
+  .brand-logo-3d.visible {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .specs-note {
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.3px;
+    margin-top: -1.5rem;
+    margin-bottom: 2rem;
+    font-style: italic;
+    display: block;
+  }
+
+  /* RESISTE BAR - MINIMAL 2 LINES */
+  .resiste-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    margin: 1.5rem 0 2rem;
+    cursor: default;
+  }
+  .resiste-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .resiste-label::after {
+    content: '';
+    display: inline-block;
+    width: 12px;
+    height: 1px;
+    background: rgba(255,255,255,0.2);
+    transition: width 0.3s ease;
+  }
+  .resiste-bar:hover .resiste-label::after {
+    width: 0;
+  }
+  .resiste-items {
+    display: flex;
+    gap: 1.4rem;
+    align-items: center;
+    flex-wrap: wrap;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.45s ease, opacity 0.35s ease;
+  }
+  .resiste-bar:hover .resiste-items {
+    max-height: 80px;
+    opacity: 1;
+  }
+  .resiste-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .resiste-item svg {
+    width: 16px;
+    height: 16px;
+    opacity: 0.7;
+  }
+  .resiste-item span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    white-space: nowrap;
+  }
+  .resiste-divider {
+    width: 1px;
+    height: 12px;
+    background: rgba(255,255,255,0.12);
+  }
+  /* RETAIL PARTNERS TICKER */
+  .retail-bar {
+    background: #f0f0f0;
+    border-top: 1px solid rgba(0,0,0,0.06);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    overflow: hidden;
+    padding: 0;
+    position: relative;
+  }
+  .retail-bar::before,
+  .retail-bar::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 120px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .retail-bar::before {
+    left: 0;
+    background: linear-gradient(90deg, #f0f0f0, transparent);
+  }
+  .retail-bar::after {
+    right: 0;
+    background: linear-gradient(-90deg, #f0f0f0, transparent);
+  }
+  .retail-label {
+    text-align: center;
+    padding: 1.2rem 0 0;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(0,0,0,0.35);
+  }
+  .retail-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: tickerReverse 35s linear infinite;
+    padding: 1.8rem 0;
+    gap: 0;
+    will-change: transform;
+  }
+  .retail-track:hover { animation-play-state: paused; }
+  @keyframes tickerReverse {
+    0%   { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+  }
+  .retail-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3rem;
+    flex-shrink: 0;
+    min-width: 140px;
+    min-height: 55px;
+  }
+  .retail-logo img {
+    height: 55px;
+    max-width: 180px;
+    object-fit: contain;
+    transition: opacity 0.3s;
+  }
+  .retail-logo img:hover {
+    opacity: 0.7;
+  }
+  .retail-logo img.invert-dark {
+    filter: brightness(0);
+  }
+
+  /* QUALITY POLICY */
+  .quality-policy {
+    background: var(--white);
+    color: var(--black);
+    padding: 5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .quality-policy::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--red), var(--blue));
+  }
+  .quality-pre {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.5rem;
+  }
+  .quality-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--blue);
+    line-height: 1.1;
+    margin-bottom: 2.5rem;
+  }
+  .quality-text {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: rgba(0,0,0,0.7);
+    max-width: 700px;
+    margin-bottom: 1.5rem;
+    text-align: justify;
+  }
+  .quality-line {
+    width: 60px;
+    height: 3px;
+    background: var(--red);
+    margin-bottom: 2.5rem;
+  }
+
+  /* DISTRIBUTION MAP */
+  .distribution-map {
+    background: var(--blue-dark);
+    padding: 5rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .distribution-map::before {
+    content: 'GLOBAL';
+    position: absolute;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18vw;
+    font-weight: 900;
+    color: rgba(255,255,255,0.02);
+    text-transform: uppercase;
+    letter-spacing: -4px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+  }
+  .map-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+    z-index: 2;
+  }
+  .map-pre {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.5rem;
+  }
+  .map-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--white);
+    line-height: 1;
+  }
+  .map-title em { color: var(--red); font-style: normal; }
+  .map-subtitle {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.5);
+    margin-top: 0.75rem;
+    letter-spacing: 1px;
+  }
+  .map-container {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    aspect-ratio: 2/1;
+    z-index: 2;
+  }
+  .map-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    opacity: 0.15;
+    pointer-events: none;
+  }
+  .map-dot {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    z-index: 3;
+  }
+  .map-dot .dot-pulse {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--red);
+    animation: dotPulse 2.5s infinite;
+  }
+  .map-dot .dot-core {
+    position: absolute;
+    inset: 2px;
+    border-radius: 50%;
+    background: var(--red);
+    z-index: 1;
+    box-shadow: 0 0 8px rgba(255,1,16,0.6);
+  }
+  @keyframes dotPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(2.2); opacity: 0; }
+  }
+  .map-dot .dot-tooltip {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%) scale(0.8);
+    background: var(--white);
+    color: var(--black);
+    padding: 6px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .map-dot .dot-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: var(--white);
+  }
+  .map-dot .dot-tooltip .flag {
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+  .map-dot:hover .dot-tooltip {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+  .map-dot:hover .dot-core {
+    background: var(--white);
+    box-shadow: 0 0 12px rgba(255,255,255,0.8);
+  }
+  .map-dot:hover .dot-pulse {
+    background: var(--white);
+  }
+  .map-flags {
+    display: flex;
+    justify-content: center;
+    gap: 0.15rem;
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  .map-flags + .map-counter,
+  .map-flags + .map-flags + .map-counter {
+    margin-top: 0.8rem;
+  }
+  .map-flags span {
+    font-size: 1.6rem;
+    line-height: 1;
+    transition: transform 0.2s;
+    cursor: default;
+  }
+  .map-flags span:hover {
+    transform: scale(1.4);
+  }
+  .map-counter {
+    text-align: center;
+    margin-top: 2rem;
+    position: relative;
+    z-index: 2;
+  }
+  .map-flags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    max-width: 900px;
+    margin: 2.5rem auto 0;
+    position: relative;
+    z-index: 2;
+  }
+  .map-flag {
+    font-size: 1.8rem;
+    line-height: 1;
+    transition: transform 0.2s;
+    cursor: default;
+  }
+  .map-flag:hover {
+    transform: scale(1.3);
+  }
+  .map-counter-number {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .map-counter-number span { color: var(--red); }
+  .map-counter-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-top: 0.3rem;
+  }
+
+  /* HAMBURGER */
+  .nav-hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    z-index: 101;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .nav-hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .nav-hamburger.active span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+  /* ========== RESPONSIVE ========== */
+
+  /* TABLET */
+  @media (max-width: 1024px) {
+    nav { padding: 0 1.5rem; }
+    nav ul { gap: 1.5rem; }
+    nav ul li a { font-size: 0.85rem; }
+    .product-info { padding: 3.5rem 2.5rem; }
+    .product-desc { max-width: 100%; }
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    /* NAV */
+    nav {
+      padding: 0 1.2rem;
+      height: 60px;
+    }
+    .nav-logo img { height: 38px !important; }
+    .nav-hamburger { display: flex; }
+    nav ul {
+      display: none;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      right: 0;
+      background: var(--blue-dark);
+      flex-direction: column;
+      padding: 1.5rem;
+      gap: 0;
+      border-bottom: 2px solid var(--red);
+    }
+    nav ul.open { display: flex; }
+    nav ul li { padding: 0.8rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    nav ul li:last-child { border-bottom: none; }
+    nav ul li a { font-size: 1rem; opacity: 1; }
+    .nav-mr-epoxy { display: inline-block; text-align: center; margin-top: 0.5rem; }
+
+    /* HERO */
+    .hero { min-height: 500px; padding-top: 60px; }
+    .hero h1 { font-size: clamp(2.5rem, 10vw, 4rem); }
+    .hero-sub { font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 2rem; }
+
+    /* STATS BAR */
+    .stat { padding: 0 2rem; }
+    .stat-num { font-size: 2rem; }
+
+    /* RETAIL BAR */
+    .retail-logo { padding: 0 1.5rem; }
+    .retail-logo img { height: 35px; max-width: 100px; }
+
+    /* BRAND INTRO */
+    .brand-intro { padding: 3rem 1.5rem; }
+    .brand-logo-large { font-size: 3rem; }
+    .brand-logo-3d img { height: 90px !important; }
+
+    /* LINEAS BANNER */
+    .lineas-banner { padding: 4rem 1.5rem 3rem; }
+
+    /* PRODUCT SECTIONS - STACK VERTICALLY */
+    .product-section {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+    .product-section.reverse { direction: ltr; }
+    .product-info {
+      padding: 3rem 1.5rem;
+      order: 1;
+      align-items: center;
+      text-align: center;
+    }
+    .product-video {
+      order: 2;
+      min-height: 450px;
+    }
+    .product-logo img {
+      height: 120px !important;
+    }
+    .product-subtitle {
+      font-size: 0.75rem;
+    }
+    .product-desc {
+      font-size: 0.88rem;
+      max-width: 100%;
+      text-align: justify;
+    }
+    .product-specs {
+      gap: 1.2rem;
+      justify-content: center;
+    }
+    .spec-value { font-size: 1.3rem; }
+    .product-cta { margin: 2rem auto 0; }
+    .product-number {
+      font-size: 5rem;
+      right: 1rem;
+      bottom: 1rem;
+    }
+
+    /* DISTRIBUTION MAP */
+    .distribution-map { padding: 3rem 1rem 2.5rem; }
+    .map-container { aspect-ratio: 3/2; }
+    .map-dot { width: 8px; height: 8px; }
+    .map-dot .dot-tooltip {
+      font-size: 0.65rem;
+      padding: 4px 8px;
+      bottom: calc(100% + 8px);
+    }
+    .map-counter-number { font-size: clamp(1.2rem, 3.5vw, 1.8rem); }
+    .map-counter-label { font-size: 0.6rem; letter-spacing: 2px; }
+    .map-flags span { font-size: 1.2rem; }
+    .map-flags { gap: 0.4rem; max-width: 90%; }
+    .map-flags { gap: 0.4rem; max-width: 100%; }
+    .map-flag { font-size: 1.4rem; }
+
+    /* QUALITY POLICY */
+    .quality-policy { padding: 3rem 1.5rem; }
+    .quality-title { font-size: 1.8rem; }
+    .quality-text { font-size: 0.92rem; line-height: 1.75; }
+
+    /* FOOTER CTA */
+    .footer-cta { padding: 3rem 1.5rem; }
+    .footer-cta h2 { font-size: clamp(2rem, 6vw, 3rem); }
+  }
+
+  /* SMALL MOBILE */
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 2.2rem; }
+    .hero-eyebrow { font-size: 0.7rem; letter-spacing: 2px; }
+    .brand-logo-3d img { height: 70px !important; }
+    .product-logo img { height: 100px !important; }
+    .product-specs { flex-wrap: wrap; gap: 1rem; }
+    .spec { min-width: 70px; }
+    .product-video { min-height: 380px; }
+    .map-container { aspect-ratio: 4/3; }
+    .map-dot .dot-tooltip { display: none; }
+    .map-dot:hover .dot-tooltip { display: flex; }
+    .map-flags { gap: 0.3rem; }
+    .map-flag { font-size: 1.2rem; }
+    .quality-title { font-size: 1.5rem; margin-bottom: 1.5rem; }
+    .quality-text { font-size: 0.85rem; }
+    .map-flags span { font-size: 1rem; }
+    .map-flags { gap: 0.3rem; }
+    .retail-logo { padding: 0 1rem; }
+    .retail-logo img { height: 28px; max-width: 80px; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/LOGO_FUSION_EPOXY_W_430x.png?v=1772657301" alt="Fusion Epoxy" style="height:52px;">
+  </div>
+  <button class="nav-hamburger" onclick="this.classList.toggle('active');document.querySelector('nav ul').classList.toggle('open');" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+  <ul>
+    <li><a href="#">Nuestros Productos</a></li>
+    <li><a href="#">Distribuidores</a></li>
+    <li><a href="#">Socios Retail</a></li>
+    <li><a href="#">Acerca de</a></li>
+    <li><a href="https://mrepoxyasistentevirtual.netlify.app" target="_blank" class="nav-mr-epoxy">Mr. Epoxy</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-video-bg">
+    <iframe
+      src="https://www.youtube.com/embed/fytP_pD64t0?autoplay=1&mute=1&loop=1&playlist=fytP_pD64t0&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1"
+      allow="autoplay; encrypted-media"
+      allowfullscreen>
+    </iframe>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Fusion Epoxy®</p>
+    <h1>El <span>líder</span> en<br>adhesivos epóxicos</h1>
+    <p class="hero-sub">Resistencia y rendimiento de grado profesional</p>
+    <div class="hero-scroll">
+      <span>Explorar líneas</span>
+      <svg width="12" height="16" viewBox="0 0 12 16" fill="none"><path d="M6 0v12M1 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR TICKER -->
+<div class="stats-bar">
+  <div class="stats-track">
+    <div class="stat"><div class="stat-num"><span>+</span>24</div><div class="stat-desc">Años de<br>experiencia</div></div>
+    <div class="stat-separator"></div>
+    <div class="stat"><div class="stat-num"><span>+</span>20</div><div class="stat-desc">Países con<br>presencia</div></div>
+    <div class="stat-separator"></div>
+    <div class="stat"><div class="stat-num"><span>+</span>50</div><div class="stat-desc">Productos en<br>catálogo</div></div>
+    <div class="stat-separator"></div>
+    <div class="stat"><div class="stat-num">3</div><div class="stat-desc">Continentes</div></div>
+    <div class="stat-separator"></div>
+    <div class="stat"><div class="stat-num"><span>+</span>24</div><div class="stat-desc">Años de<br>experiencia</div></div>
+    <div class="stat-separator"></div>
+    <div class="stat"><div class="stat-num"><span>+</span>20</div><div class="stat-desc">Países con<br>presencia</div></div>
+    <div class="stat-separator"></div>
+    <div class="stat"><div class="stat-num"><span>+</span>50</div><div class="stat-desc">Productos en<br>catálogo</div></div>
+    <div class="stat-separator"></div>
+    <div class="stat"><div class="stat-num">3</div><div class="stat-desc">Continentes</div></div>
+    <div class="stat-separator"></div>
+  </div>
+</div>
+
+<!-- RETAIL PARTNERS TICKER -->
+<div class="retail-bar">
+  <div class="retail-track">
+    <div class="retail-logo"><img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/walmar_logotipo_430x.png?v=1773410940" alt="Walmart" width="140" height="55"></div>
+    <div class="retail-logo"><img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/amazon_logo_430x.avif?v=1773410939" alt="Amazon" width="140" height="55"></div>
+    <div class="retail-logo"><img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/lowes_logo_430x.avif?v=1773410939" alt="Lowe's" width="140" height="55"></div>
+    <div class="retail-logo"><img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/acelogo_430x.avif?v=1773410939" alt="Ace Hardware" width="140" height="55"></div>
+    <div class="retail-logo"><img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/sodimac_logo_430x.avif?v=1773410939" alt="Sodimac" width="140" height="55"></div>
+    <div class="retail-logo"><img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/Logo-Casa-Cravioto_430x.webp?v=1773411193" alt="Casa Cravioto" width="140" height="55"></div>
+    <div class="retail-logo"><img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/FC_LOGO_430x.avif?v=1773410939" alt="Ferretería Calzada" width="140" height="55"></div>
+    <div class="retail-logo"><img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/VIFER_LOGO_430x.avif?v=1773410939" alt="Vifer" width="140" height="55"></div>
+    <!-- DUPLICATE FOR SEAMLESS LOOP -->
+    <div class="retail-logo"><img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/walmar_logotipo_430x.png?v=1773410940" alt="Walmart" width="140" height="55"></div>
+    <div class="retail-logo"><img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/amazon_logo_430x.avif?v=1773410939" alt="Amazon" width="140" height="55"></div>
+    <div class="retail-logo"><img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/lowes_logo_430x.avif?v=1773410939" alt="Lowe's" width="140" height="55"></div>
+    <div class="retail-logo"><img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/acelogo_430x.avif?v=1773410939" alt="Ace Hardware" width="140" height="55"></div>
+    <div class="retail-logo"><img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/sodimac_logo_430x.avif?v=1773410939" alt="Sodimac" width="140" height="55"></div>
+    <div class="retail-logo"><img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/Logo-Casa-Cravioto_430x.webp?v=1773411193" alt="Casa Cravioto" width="140" height="55"></div>
+    <div class="retail-logo"><img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/FC_LOGO_430x.avif?v=1773410939" alt="Ferretería Calzada" width="140" height="55"></div>
+    <div class="retail-logo"><img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/VIFER_LOGO_430x.avif?v=1773410939" alt="Vifer" width="140" height="55"></div>
+  </div>
+</div>
+
+<!-- BRAND INTRO -->
+<div class="brand-intro" id="brand-intro">
+  <div class="brand-logo-3d"><img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/LOGO_FUSION_EPOXY_W_430x.png?v=1772657301" alt="Fusion Epoxy" style="height:130px;"></div>
+  <p class="brand-tagline">Una solución para cada material, cada entorno, cada desafío industrial</p>
+</div>
+
+<!-- MINI BANNER LÍNEAS DE PRODUCTO -->
+<div class="lineas-banner" id="lineas-banner">
+  <div class="lineas-banner-inner">
+    <h2 class="lineas-title"><span class="slide-left" id="slide-left">Líneas de</span><span class="slide-right" id="slide-right"><em>Producto</em></span></h2>
+    <div class="lineas-line" id="lineas-line"></div>
+  </div>
+</div>
+
+<!-- 01 EPOXY UNO -->
+<section class="product-section uno">
+  <div class="product-info">
+    <p class="product-line-tag">Línea 01 – Insignia</p>
+    <div class="product-logo">
+      <img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/EPOXY_UNO_LOGO_BLANCO_SIN_FONDO_430x.png?v=1772721448" alt="Epoxy UNO" style="height:200px; max-width:100%;">
+    </div>
+    <p class="product-subtitle">Pegado, relleno y reconstrucción de alto rendimiento</p>
+    <p class="product-desc">
+      Adhesivo epóxico bicomponente de consistencia pastosa con excelentes propiedades mecánicas y de compresión. Mezcla 1:1 fácil de aplicar — soporta altas temperaturas, no se reblandece, cura bajo el agua, es antihongos y resistente a solventes, químicos y agua. Una vez endurecido se puede lijar, taladrar y pintar.
+    </p>
+    <div class="product-specs">
+      <div class="spec">
+        <span class="spec-value">700</span>
+        <span class="spec-label">kg/cm² compresión</span>
+      </div>
+      <div class="spec">
+        <span class="spec-value">600°C</span>
+        <span class="spec-label">Temp. máxima</span>
+      </div>
+      <div class="spec">
+        <span class="spec-value">45'</span>
+        <span class="spec-label">Secado inicial</span>
+      </div>
+    </div>
+    <p class="specs-note">* Valores máximos de la línea. Varía según variante del producto.</p>
+
+
+    <a href="epoxy-uno.html" class="product-cta">Ver productos →</a>
+    <div class="product-number">01</div>
+  </div>
+  <div class="product-video">
+    <div style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:3rem;">
+      <div style="position:relative;width:100%;max-width:320px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.5);background:rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center;">
+        <div style="text-align:center;color:rgba(255,255,255,0.2);font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;">Video<br>próximamente</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="line-divider"></div>
+
+<!-- 02 EPOXY LIQUIDO -->
+<section class="product-section liquido reverse">
+  <div class="product-info">
+    <p class="product-line-tag">Línea 02</p>
+    <div class="product-logo">
+      <img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/EPOXY_LIQUIDO_LOGO_BLANCO_SIN_FONDO_430x.png?v=1772721668" alt="Epoxy Líquido" style="height:200px; max-width:100%;">
+    </div>
+    <p class="product-subtitle">Adhesivo líquido de alta resistencia en jeringa y tubo</p>
+    <p class="product-desc">
+      Adhesivo epóxico bicomponente de acabado cristal, ideal para uniones limpias y duraderas en todo tipo de materiales rígidos. Fácil de dosificar, una sola aplicación es suficiente. Sumergible, resistente a solventes, químicos y temperaturas de hasta 160°C.
+    </p>
+    <div class="product-specs">
+      <div class="spec">
+        <span class="spec-value">160</span>
+        <span class="spec-label">kg/cm² compresión</span>
+      </div>
+      <div class="spec">
+        <span class="spec-value">160°C</span>
+        <span class="spec-label">Temp. máxima</span>
+      </div>
+      <div class="spec">
+        <span class="spec-value">2/5/10/30'</span>
+        <span class="spec-label">Variantes de tiempo</span>
+      </div>
+    </div>
+    <p class="specs-note">* Valores máximos de la línea. Varía según variante del producto.</p>
+    <a href="epoxy-liquido.html" class="product-cta">Ver productos →</a>
+    <div class="product-number">02</div>
+  </div>
+  <div class="product-video">
+    <div style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:3rem;">
+      <div style="position:relative;width:100%;max-width:320px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.5);background:rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center;">
+        <div style="text-align:center;color:rgba(255,255,255,0.2);font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;">Video<br>próximamente</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="line-divider"></div>
+
+<!-- 03 EPOXY ACERO -->
+<section class="product-section acero">
+  <div class="product-info">
+    <p class="product-line-tag">Línea 03</p>
+    <div class="product-logo">
+      <img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/EPOXY_ACERO_logotipo_web_430x.png?v=1773328891" alt="Epoxy Acero" style="height:200px; max-width:100%;">
+    </div>
+    <p class="product-subtitle">Adhesivo con partículas de acero para soldadura en frío</p>
+    <p class="product-desc">
+      Serie con partículas de acero de alta resistencia mecánica. Fácil de dosificar, genera gran fuerza de pegado sobre materiales rígidos. Disponible en jeringa líquido, tubo, pasta en lata y plastilina en barra. Excelente anclaje químico, resistente a solventes, gasolina y químicos. La plastilina de acero PL60E5A alcanza hasta 800 kg/cm² en compresión y soporta 600°C.
+    </p>
+    <div class="product-specs">
+      <div class="spec">
+        <span class="spec-value">800</span>
+        <span class="spec-label">kg/cm² compresión</span>
+      </div>
+      <div class="spec">
+        <span class="spec-value">600°C</span>
+        <span class="spec-label">Temp. máxima</span>
+      </div>
+      <div class="spec">
+        <span class="spec-value">5/30'</span>
+        <span class="spec-label">Variantes de tiempo</span>
+      </div>
+    </div>
+    <p class="specs-note">* Valores máximos de la línea. Varía según variante del producto.</p>
+    <a href="epoxy-acero.html" class="product-cta">Ver productos →</a>
+    <div class="product-number">03</div>
+  </div>
+  <div class="product-video">
+    <div style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:3rem;">
+      <div style="position:relative;width:100%;max-width:320px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.5);background:rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center;">
+        <div style="text-align:center;color:rgba(255,255,255,0.2);font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;">Video<br>próximamente</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="line-divider"></div>
+
+<!-- 04 EPOXY ESPECIALES -->
+<section class="product-section especiales reverse">
+  <div class="product-info">
+    <p class="product-line-tag">Línea 04</p>
+    <div class="product-logo">
+      <img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/EPOXY_LIQUIDO_ESPECIALES_png_430x.png?v=1773351391" alt="Epoxy Especiales" style="height:200px; max-width:100%;">
+    </div>
+    <p class="product-subtitle">Fórmulas especializadas por material, acabado y entorno</p>
+    <p class="product-desc">
+      Línea especializada con acabados y propiedades únicas por material. Negro para plásticos y automotriz, Marine Blue sumergible, Cobre y Aluminio de acabado estético, Mármol para cerámica, y Flexible para superficies que absorben vibración.
+    </p>
+    <div class="product-specs">
+      <div class="spec">
+        <span class="spec-value">180</span>
+        <span class="spec-label">kg/cm² tensión</span>
+      </div>
+      <div class="spec">
+        <span class="spec-value">160°C</span>
+        <span class="spec-label">Temp. máxima</span>
+      </div>
+      <div class="spec">
+        <span class="spec-value">+6</span>
+        <span class="spec-label">Variantes</span>
+      </div>
+    </div>
+    <p class="specs-note">* Valores máximos de la línea. Varía según variante del producto.</p>
+    <a href="epoxy-especiales.html" class="product-cta">Ver productos →</a>
+    <div class="product-number">04</div>
+  </div>
+  <div class="product-video">
+    <div style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:3rem;">
+      <div style="position:relative;width:100%;max-width:320px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.5);background:rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center;">
+        <div style="text-align:center;color:rgba(255,255,255,0.2);font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;">Video<br>próximamente</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="line-divider"></div>
+
+<!-- 05 EPOXY ART -->
+<section class="product-section art">
+  <div class="product-info">
+    <p class="product-line-tag">Línea 05</p>
+    <div class="product-logo">
+      <img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/EPOXY_CRAFTING_LOGO_sin_fondo_da95ef13-54cf-4db3-9bbb-d8b01164bd3f_430x.png?v=1773344531" alt="Epoxy ART" style="height:140px; max-width:100%;">
+    </div>
+    <p class="product-subtitle">Resina epóxica 100% cristalina — arte, decoración y pisos</p>
+    <p class="product-desc">
+      Resina pura, libre de solventes, resistente a rayos UV y sin amarillamiento. Ideal para encapsular, hacer manualidades o recubrimientos decorativos. Acabado cristal de alto brillo, fácil de pigmentar. Disponible en 250g, 1L y galón para proyectos de cualquier escala.
+    </p>
+    <div class="product-specs">
+      <div class="spec">
+        <span class="spec-value">0</span>
+        <span class="spec-label">Solventes</span>
+      </div>
+      <div class="spec">
+        <span class="spec-value">UV</span>
+        <span class="spec-label">Resistente</span>
+      </div>
+      <div class="spec">
+        <span class="spec-value">Alto</span>
+        <span class="spec-label">Brillo cristal</span>
+      </div>
+    </div>
+    <p class="specs-note">* Valores máximos de la línea. Varía según variante del producto.</p>
+    <a href="epoxy-art.html" class="product-cta">Ver productos →</a>
+    <div class="product-number">05</div>
+  </div>
+  <div class="product-video">
+    <div style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:3rem;">
+      <div style="position:relative;width:100%;max-width:320px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.5);background:rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center;">
+        <div style="text-align:center;color:rgba(255,255,255,0.2);font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;">Video<br>próximamente</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISTRIBUTION MAP -->
+<div class="distribution-map reveal">
+  <div class="map-header">
+    <p class="map-pre">Presencia internacional</p>
+    <h2 class="map-title">Distribuimos en <em>3 continentes</em></h2>
+    <p class="map-subtitle">Encuentra un distribuidor cerca de ti</p>
+  </div>
+  <div class="map-container" id="distMap">
+    <img class="map-bg" src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/aa.png?v=1772734681" alt="World Map">
+    <!-- NORTH AMERICA -->
+    <div class="map-dot" style="left:22.9%;top:23.4%"><div class="dot-pulse"></div><div class="dot-core"></div><div class="dot-tooltip"><span class="flag">🇨🇦</span>Canadá</div></div>
+    <div class="map-dot" style="left:24.4%;top:37.8%"><div class="dot-pulse"></div><div class="dot-core"></div><div class="dot-tooltip"><span class="flag">🇺🇸</span>Estados Unidos</div></div>
+    <div class="map-dot" style="left:24.6%;top:46.9%"><div class="dot-pulse"></div><div class="dot-core"></div><div class="dot-tooltip"><span class="flag">🇲🇽</span>México</div></div>
+    <!-- CENTRAL AMERICA & CARIBBEAN -->
+    <div class="map-dot" style="left:26.8%;top:52.9%"><div class="dot-pulse"></div><div class="dot-core"></div><div class="dot-tooltip"><span class="flag">🇬🇹</span>Guatemala</div></div>
+    <div class="map-dot" style="left:28.0%;top:52.7%"><div class="dot-pulse"></div><div class="dot-core"></div><div class="dot-tooltip"><span class="flag">🇭🇳</span>Honduras</div></div>
+    <div class="map-dot" style="left:27.2%;top:54.3%"><div class="dot-pulse"></div><div class="dot-core"></div><div class="dot-tooltip"><span class="flag">🇸🇻</span>El Salvador</div></div>
+    <div class="map-dot" style="left:28.3%;top:54.3%"><div class="dot-pulse"></div><div class="dot-core"></div><div class="dot-tooltip"><span class="flag">🇳🇮</span>Nicaragua</div></div>
+    <div class="map-dot" style="left:28.8%;top:55.2%"><div class="dot-pulse"></div><div class="dot-core"></div><div class="dot-tooltip"><span class="flag">🇨🇷</span>Costa Rica</div></div>
+    <div class="map-dot" style="left:29.4%;top:57.0%"><div class="dot-pulse"></div><div class="dot-core"></div><div class="dot-tooltip"><span class="flag">🇵🇦</span>Panamá</div></div>
+    <div class="map-dot" style="left:32.5%;top:52.0%"><div class="dot-pulse"></div><div class="dot-core"></div><div class="dot-tooltip"><span class="flag">🇩🇴</span>República Dominicana</div></div>
+    <div class="map-dot" style="left:33.2%;top:52.7%"><div class="dot-pulse"></div><div class="dot-core"></div><div class="dot-tooltip"><span class="flag">🇵🇷</span>Puerto Rico</div></div>
+    <!-- SOUTH AMERICA -->
+    <div class="map-dot" style="left:30.7%;top:60.3%"><div class="dot-pulse"></div><div class="dot-core"></div><div class="dot-tooltip"><span class="flag">🇨🇴</span>Colombia</div></div>
+    <div class="map-dot" style="left:33.2%;top:58.1%"><div class="dot-pulse"></div><div class="dot-core"></div><div class="dot-tooltip"><span class="flag">🇻🇪</span>Venezuela</div></div>
+    <div class="map-dot" style="left:30.0%;top:62.7%"><div class="dot-pulse"></div><div class="dot-core"></div><div class="dot-tooltip"><span class="flag">🇪🇨</span>Ecuador</div></div>
+    <div class="map-dot" style="left:30.7%;top:67.6%"><div class="dot-pulse"></div><div class="dot-core"></div><div class="dot-tooltip"><span class="flag">🇵🇪</span>Perú</div></div>
+    <div class="map-dot" style="left:32.8%;top:72.0%"><div class="dot-pulse"></div><div class="dot-core"></div><div class="dot-tooltip"><span class="flag">🇧🇴</span>Bolivia</div></div>
+    <div class="map-dot" style="left:36.0%;top:67.0%"><div class="dot-pulse"></div><div class="dot-core"></div><div class="dot-tooltip"><span class="flag">🇧🇷</span>Brasil</div></div>
+    <div class="map-dot" style="left:35.2%;top:71.8%"><div class="dot-pulse"></div><div class="dot-core"></div><div class="dot-tooltip"><span class="flag">🇵🇾</span>Paraguay</div></div>
+    <div class="map-dot" style="left:31.9%;top:81.2%"><div class="dot-pulse"></div><div class="dot-core"></div><div class="dot-tooltip"><span class="flag">🇨🇱</span>Chile</div></div>
+    <div class="map-dot" style="left:34.0%;top:82.9%"><div class="dot-pulse"></div><div class="dot-core"></div><div class="dot-tooltip"><span class="flag">🇦🇷</span>Argentina</div></div>
+    <div class="map-dot" style="left:36.2%;top:80.3%"><div class="dot-pulse"></div><div class="dot-core"></div><div class="dot-tooltip"><span class="flag">🇺🇾</span>Uruguay</div></div>
+    <!-- EUROPE -->
+    <div class="map-dot" style="left:46.7%;top:27.4%"><div class="dot-pulse"></div><div class="dot-core"></div><div class="dot-tooltip"><span class="flag">🇬🇧</span>Reino Unido</div></div>
+    <div class="map-dot" style="left:45.4%;top:38.9%"><div class="dot-pulse"></div><div class="dot-core"></div><div class="dot-tooltip"><span class="flag">🇵🇹</span>Portugal</div></div>
+    <div class="map-dot" style="left:47.0%;top:38.0%"><div class="dot-pulse"></div><div class="dot-core"></div><div class="dot-tooltip"><span class="flag">🇪🇸</span>España</div></div>
+    <!-- ASIA -->
+    <div class="map-dot" style="left:77.3%;top:42.0%"><div class="dot-pulse"></div><div class="dot-core"></div><div class="dot-tooltip"><span class="flag">🇯🇵</span>Japón</div></div>
+  </div>
+  <div class="map-counter">
+    <div class="map-counter-number">Presencia en <span>+</span> de 25 países</div>
+    <div class="map-counter-label">3 Continentes · América · Europa · Asia</div>
+  </div>
+</div>
+
+<!-- QUALITY POLICY -->
+<div class="quality-policy reveal">
+  <p class="quality-pre">Compromiso</p>
+  <h2 class="quality-title">Nuestra Política de Calidad</h2>
+  <div class="quality-line"></div>
+  <p class="quality-text">
+    En Fusion Polymers nos comprometemos a desarrollar y proveer sistemas epóxicos de alta calidad, cumpliendo los requisitos de nuestros clientes, así como los requisitos técnicos, regulatorios, legales y reglamentarios aplicables, mediante el uso de materias primas de alta calidad.
+  </p>
+  <p class="quality-text">
+    Impulsamos la mejora continua de nuestros procesos, fortaleciendo la competencia de nuestro personal para asegurar la confiabilidad de nuestros productos y la satisfacción de nuestros clientes.
+  </p>
+</div>
+
+<!-- FOOTER CTA -->
+<div class="footer-cta">
+  <h2>Catálogo completo<br><em style="color:var(--red);font-style:normal;">2025</em></h2>
+  <p>Más de 50 productos para cada material, entorno y exigencia profesional.</p>
+  <a href="catalogo-fusion-epoxy-2025.pdf" target="_blank" class="btn-cta">Descargar Catálogo 2025 →</a>
+</div>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Parallax
+  const heroContent = document.querySelector('.hero-content');
+  const videoBg = document.querySelector('.hero-video-bg');
+
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    if (heroContent) {
+      heroContent.style.transform = `translateY(${scrollY * 0.35}px)`;
+      heroContent.style.opacity = 1 - scrollY / 500;
+    }
+    if (videoBg) {
+      videoBg.style.transform = `translateY(${scrollY * 0.15}px)`;
+    }
+  });
+
+  // Brand logo 3D rotation on scroll into view
+  const brandLogoEl = document.querySelector('.brand-logo-3d');
+  if (brandLogoEl) {
+    const logo3dObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          logo3dObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    logo3dObs.observe(brandLogoEl);
+  }
+
+  // Brand logo parallax removed
+
+  // Resiste bar animation
+  const resisteBar = document.getElementById('resiste-uno');
+  if (resisteBar) {
+    const items = resisteBar.querySelectorAll('.resiste-item');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          items.forEach((item, i) => {
+            setTimeout(() => item.classList.add('visible'), i * 120);
+          });
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    obs.observe(resisteBar);
+  }
+
+
+  // Draggable tickers (mouse + touch)
+  document.querySelectorAll('.stats-track, .retail-track').forEach(track => {
+    let isDragging = false;
+    let startX = 0;
+    let currentTranslate = 0;
+    let animationPaused = false;
+
+    function getTranslateX(el) {
+      const style = window.getComputedStyle(el);
+      const matrix = new DOMMatrix(style.transform);
+      return matrix.m41;
+    }
+
+    function startDrag(x) {
+      isDragging = true;
+      startX = x;
+      currentTranslate = getTranslateX(track);
+      track.style.animation = 'none';
+      track.style.transform = 'translateX(' + currentTranslate + 'px)';
+      animationPaused = true;
+    }
+
+    function moveDrag(x) {
+      if (!isDragging) return;
+      const diff = x - startX;
+      track.style.transform = 'translateX(' + (currentTranslate + diff) + 'px)';
+    }
+
+    function endDrag() {
+      if (!isDragging) return;
+      isDragging = false;
+      // Resume animation from current position after 2s
+      setTimeout(function() {
+        if (!isDragging) {
+          track.style.animation = '';
+          track.style.transform = '';
+          animationPaused = false;
+        }
+      }, 2000);
+    }
+
+    // Mouse events
+    track.addEventListener('mousedown', function(e) {
+      e.preventDefault();
+      startDrag(e.clientX);
+      track.style.cursor = 'grabbing';
+    });
+    window.addEventListener('mousemove', function(e) {
+      if (isDragging) moveDrag(e.clientX);
+    });
+    window.addEventListener('mouseup', function() {
+      track.style.cursor = 'grab';
+      endDrag();
+    });
+
+    // Touch events
+    track.addEventListener('touchstart', function(e) {
+      startDrag(e.touches[0].clientX);
+    }, { passive: true });
+    track.addEventListener('touchmove', function(e) {
+      moveDrag(e.touches[0].clientX);
+    }, { passive: true });
+    track.addEventListener('touchend', endDrag);
+
+    // Set grab cursor
+    track.style.cursor = 'grab';
+  });
+  // Lineas de Producto - scroll-driven animation
+  const lineasBanner = document.getElementById('lineas-banner');
+  const slideLeft = document.getElementById('slide-left');
+  const slideRight = document.getElementById('slide-right');
+  const lineasLine = document.getElementById('lineas-line');
+
+  if (lineasBanner && slideLeft && slideRight) {
+    window.addEventListener('scroll', function() {
+      const rect = lineasBanner.getBoundingClientRect();
+      const windowH = window.innerHeight;
+
+      // progress: 0 = element just entered bottom, 1 = element centered in viewport
+      const center = rect.top + rect.height / 2;
+      const progress = Math.max(0, Math.min(1, 1 - (center - windowH * 0.5) / (windowH * 0.5)));
+
+      // Apply transforms based on scroll progress
+      const offsetLeft = (1 - progress) * -100;
+      const offsetRight = (1 - progress) * 100;
+
+      slideLeft.style.transform = 'translateX(' + offsetLeft + '%)';
+      slideLeft.style.opacity = progress;
+
+      slideRight.style.transform = 'translateX(' + offsetRight + '%)';
+      slideRight.style.opacity = progress;
+
+      if (lineasLine) {
+        lineasLine.style.transform = 'scaleX(' + progress + ')';
+        lineasLine.style.opacity = progress;
+      }
+    });
+  }
+
+</script>
+</body>
+</html>

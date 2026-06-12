@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Epoxy UNO - Fusion Epoxy | La pura química</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --blue: #033f7a;
+    --blue-dark: #022d58;
+    --blue-light: #0a52a0;
+    --red: #ff0110;
+    --black: #0a0a0a;
+    --gray-metal: #1e2124;
+    --gray-mid: #2c2f33;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: #033f7a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3rem;
+    height: 70px;
+    border-bottom: 2px solid rgba(255,255,255,0.08);
+  }
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  nav ul li a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    opacity: 0.9;
+    position: relative;
+    padding-bottom: 4px;
+    transition: opacity 0.2s;
+  }
+  nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%; right: 50%;
+    height: 2px;
+    background: var(--red);
+    transition: left 0.3s ease, right 0.3s ease;
+  }
+  nav ul li a:hover { opacity: 1; }
+  nav ul li a:hover::after { left: 0; right: 0; }
+
+  /* HAMBURGER */
+  .nav-hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    z-index: 101;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .nav-hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .nav-hamburger.active span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+  /* PRODUCT BANNER */
+  .product-banner {
+    padding-top: 70px;
+    background: var(--blue);
+    position: relative;
+    overflow: hidden;
+  }
+  .product-banner img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+  .product-banner::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    background: linear-gradient(to top, var(--blue), transparent);
+    pointer-events: none;
+  }
+
+  /* PAGE HERO */
+  .page-hero {
+    padding: 3rem 3rem 4rem;
+    background: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    min-height: 50vh;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-hero::before {
+    content: '01';
+    position: absolute;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 25vw;
+    font-weight: 900;
+    color: rgba(255,255,255,0.03);
+    top: 50%;
+    right: -2%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    user-select: none;
+  }
+  .page-hero-logo img {
+    height: 220px;
+    max-width: 100%;
+  }
+  .page-hero-info {
+    max-width: 500px;
+  }
+  .page-hero-info .line-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 1rem;
+  }
+  .page-hero-info h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .page-hero-info h1 span { color: var(--red); }
+  .page-hero-info p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 1.5rem;
+  }
+  .page-hero-specs {
+    display: flex;
+    gap: 2rem;
+  }
+  .page-hero-specs .spec {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .page-hero-specs .spec-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+  }
+  .page-hero-specs .spec-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+  .specs-note {
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.3px;
+    margin-top: 0.8rem;
+    font-style: italic;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--white); }
+
+  /* PRODUCTS GRID */
+  .products-section {
+    padding: 5rem 3rem;
+    background: var(--black);
+  }
+  .products-section h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+  .products-section h2 span { color: var(--red); }
+  .products-section .section-sub {
+    text-align: center;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 3rem;
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .product-card {
+    background: var(--gray-metal);
+    border-radius: 8px;
+    padding: 2rem 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    border-color: rgba(255,255,255,0.1);
+  }
+  .product-card .card-sku {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.8rem;
+  }
+  .product-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .product-card .card-subtitle {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 1.2rem;
+    line-height: 1.4;
+  }
+  .card-specs {
+    display: flex;
+    gap: 1.2rem;
+    margin-bottom: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .card-specs .cs {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .card-specs .cs-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--white);
+  }
+  .card-specs .cs-lbl {
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+  .card-finish {
+    display: inline-block;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 3px;
+    color: rgba(255,255,255,0.5);
+  }
+  .card-number {
+    position: absolute;
+    top: 1rem; right: 1.2rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  /* FOOTER */
+  .page-footer {
+    background: var(--blue-dark);
+    padding: 3rem;
+    text-align: center;
+    border-top: 3px solid var(--red);
+  }
+  .page-footer img { height: 50px; margin-bottom: 1rem; }
+  .page-footer p {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 0 1.2rem; height: 60px; }
+    nav ul { display: none; position: absolute; top: 60px; left: 0; right: 0; background: var(--blue-dark); flex-direction: column; padding: 1.5rem; gap: 0; border-bottom: 2px solid var(--red); }
+    nav ul.open { display: flex; }
+    nav ul li { padding: 0.8rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    nav ul li:last-child { border-bottom: none; }
+    nav ul li a { font-size: 1rem; opacity: 1; }
+    .nav-hamburger { display: flex; }
+    .product-banner { padding-top: 60px; }
+    .product-banner img { max-height: 250px; }
+    .page-hero {
+      flex-direction: column;
+      padding: 2rem 1.5rem 3rem;
+      text-align: center;
+      min-height: auto;
+    }
+    .page-hero-logo img { height: 140px; }
+    .page-hero-specs { justify-content: center; }
+    .products-section { padding: 3rem 1.5rem; }
+    .products-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div>
+    <a href="index.html"><img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/LOGO_FUSION_EPOXY_W_430x.png?v=1772657301" alt="Fusion Epoxy" style="height:52px;"></a>
+  </div>
+  <button class="nav-hamburger" onclick="this.classList.toggle('active');document.querySelector('nav ul').classList.toggle('open');" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+  <ul>
+    <li><a href="index.html">← Inicio</a></li>
+    <li><a href="epoxy-liquido.html">Epoxy Líquido</a></li>
+    <li><a href="epoxy-acero.html">Epoxy Acero</a></li>
+    <li><a href="epoxy-especiales.html">Especiales</a></li>
+    <li><a href="epoxy-art.html">Epoxy ART</a></li>
+  </ul>
+</nav>
+
+<!-- PRODUCT BANNER -->
+<div class="product-banner">
+  <img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/familia_epoxy_uno_430x.png?v=1773413173" alt="Familia Epoxy UNO">
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-logo">
+    <img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/EPOXY_UNO_LOGO_BLANCO_SIN_FONDO_430x.png?v=1772721448" alt="Epoxy UNO">
+  </div>
+  <div class="page-hero-info">
+    <a href="index.html" class="back-link">← Volver al inicio</a>
+    <p class="line-tag">Línea 01 — Insignia</p>
+    <h1>Pegado, relleno y <span>reconstrucción</span> de alto rendimiento</h1>
+    <p>
+      Adhesivo epóxico bicomponente de consistencia pastosa con excelentes propiedades mecánicas y de compresión. Mezcla 1:1 fácil de aplicar — soporta altas temperaturas, no se reblandece, cura bajo el agua, es antihongos y resistente a solventes, químicos y agua.
+    </p>
+    <div class="page-hero-specs">
+      <div class="spec">
+        <span class="spec-value">700</span>
+        <span class="spec-label">kg/cm² compresión</span>
+      </div>
+      <div class="spec">
+        <span class="spec-value">600°C</span>
+        <span class="spec-label">Temp. máxima</span>
+      </div>
+      <div class="spec">
+        <span class="spec-value">45'</span>
+        <span class="spec-label">Secado inicial</span>
+      </div>
+    </div>
+    <p class="specs-note">* Valores máximos de la línea. Varía según variante del producto.</p>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section">
+  <h2>Catálogo <span>Epoxy UNO</span></h2>
+  <p class="section-sub">Selecciona el producto ideal para tu proyecto</p>
+
+  <div class="products-grid">
+
+    <div class="product-card">
+      <div class="card-number">01</div>
+      <p class="card-sku">SOLDN50</p>
+      <h3>Soldador Negro Golden</h3>
+      <p class="card-subtitle">Soldador Epoxy Golden — Pega increíble</p>
+      <div class="card-specs">
+        <div class="cs"><span class="cs-val">700</span><span class="cs-lbl">kg/cm² comp.</span></div>
+        <div class="cs"><span class="cs-val">600°C</span><span class="cs-lbl">Temp. máx.</span></div>
+        <div class="cs"><span class="cs-val">150</span><span class="cs-lbl">kg/cm² tens.</span></div>
+      </div>
+      <span class="card-finish">Negro · 50g</span>
+    </div>
+
+    <div class="product-card">
+      <div class="card-number">02</div>
+      <p class="card-sku">UNON50</p>
+      <h3>Epoxy Uno Negro</h3>
+      <p class="card-subtitle">Super 10 Ton — Cantidad exacta</p>
+      <div class="card-specs">
+        <div class="cs"><span class="cs-val">700</span><span class="cs-lbl">kg/cm² comp.</span></div>
+        <div class="cs"><span class="cs-val">600°C</span><span class="cs-lbl">Temp. máx.</span></div>
+        <div class="cs"><span class="cs-val">150</span><span class="cs-lbl">kg/cm² tens.</span></div>
+      </div>
+      <span class="card-finish">Negro · 50g</span>
+    </div>
+
+    <div class="product-card">
+      <div class="card-number">03</div>
+      <p class="card-sku">UNOB50</p>
+      <h3>Epoxy Uno Blanco Total</h3>
+      <p class="card-subtitle">Blanco Total 5 Ton</p>
+      <div class="card-specs">
+        <div class="cs"><span class="cs-val">400</span><span class="cs-lbl">kg/cm² comp.</span></div>
+        <div class="cs"><span class="cs-val">400°C</span><span class="cs-lbl">Temp. máx.</span></div>
+        <div class="cs"><span class="cs-val">180</span><span class="cs-lbl">kg/cm² tens.</span></div>
+      </div>
+      <span class="card-finish">Blanco · 50g</span>
+    </div>
+
+    <div class="product-card">
+      <div class="card-number">04</div>
+      <p class="card-sku">UNOA50</p>
+      <h3>Epoxy Uno Steel Acero</h3>
+      <p class="card-subtitle">Super 10 Ton Acero — Resistencia mecánica extrema</p>
+      <div class="card-specs">
+        <div class="cs"><span class="cs-val">700</span><span class="cs-lbl">kg/cm² comp.</span></div>
+        <div class="cs"><span class="cs-val">600°C</span><span class="cs-lbl">Temp. máx.</span></div>
+        <div class="cs"><span class="cs-val">150</span><span class="cs-lbl">kg/cm² tens.</span></div>
+      </div>
+      <span class="card-finish">Metal · 50g</span>
+    </div>
+
+    <div class="product-card">
+      <div class="card-number">05</div>
+      <p class="card-sku">UNOM50</p>
+      <h3>Epoxy Uno Marine</h3>
+      <p class="card-subtitle">Epoxy Sumergible Marine</p>
+      <div class="card-specs">
+        <div class="cs"><span class="cs-val">700</span><span class="cs-lbl">kg/cm² comp.</span></div>
+        <div class="cs"><span class="cs-val">600°C</span><span class="cs-lbl">Temp. máx.</span></div>
+        <div class="cs"><span class="cs-val">150</span><span class="cs-lbl">kg/cm² tens.</span></div>
+      </div>
+      <span class="card-finish">Azul · 50g · Sumergible</span>
+    </div>
+
+    <div class="product-card">
+      <div class="card-number">06</div>
+      <p class="card-sku">UNOSF50</p>
+      <h3>Epoxy Uno Instantáneo</h3>
+      <p class="card-subtitle">Soldadura Transparente Instantánea</p>
+      <div class="card-specs">
+        <div class="cs"><span class="cs-val">130</span><span class="cs-lbl">kg/cm² comp.</span></div>
+        <div class="cs"><span class="cs-val">160°C</span><span class="cs-lbl">Temp. máx.</span></div>
+        <div class="cs"><span class="cs-val">150</span><span class="cs-lbl">kg/cm² tens.</span></div>
+      </div>
+      <span class="card-finish">Cristal · 50g</span>
+    </div>
+
+    <div class="product-card">
+      <div class="card-number">07</div>
+      <p class="card-sku">UNON98</p>
+      <h3>Epoxy Uno Negro</h3>
+      <p class="card-subtitle">Super 10 Ton</p>
+      <div class="card-specs">
+        <div class="cs"><span class="cs-val">700</span><span class="cs-lbl">kg/cm² comp.</span></div>
+        <div class="cs"><span class="cs-val">600°C</span><span class="cs-lbl">Temp. máx.</span></div>
+        <div class="cs"><span class="cs-val">150</span><span class="cs-lbl">kg/cm² tens.</span></div>
+      </div>
+      <span class="card-finish">Negro · 98g</span>
+    </div>
+
+    <div class="product-card">
+      <div class="card-number">08</div>
+      <p class="card-sku">UNOB98</p>
+      <h3>Epoxy Uno Blanco Total</h3>
+      <p class="card-subtitle">Blanco Total 5 Ton</p>
+      <div class="card-specs">
+        <div class="cs"><span class="cs-val">400</span><span class="cs-lbl">kg/cm² comp.</span></div>
+        <div class="cs"><span class="cs-val">400°C</span><span class="cs-lbl">Temp. máx.</span></div>
+        <div class="cs"><span class="cs-val">180</span><span class="cs-lbl">kg/cm² tens.</span></div>
+      </div>
+      <span class="card-finish">Blanco · 98g</span>
+    </div>
+
+    <div class="product-card">
+      <div class="card-number">09</div>
+      <p class="card-sku">UNOA98</p>
+      <h3>Epoxy Uno Steel Acero</h3>
+      <p class="card-subtitle">Super 10 Ton Acero</p>
+      <div class="card-specs">
+        <div class="cs"><span class="cs-val">700</span><span class="cs-lbl">kg/cm² comp.</span></div>
+        <div class="cs"><span class="cs-val">600°C</span><span class="cs-lbl">Temp. máx.</span></div>
+        <div class="cs"><span class="cs-val">150</span><span class="cs-lbl">kg/cm² tens.</span></div>
+      </div>
+      <span class="card-finish">Metal · 98g</span>
+    </div>
+
+    <div class="product-card">
+      <div class="card-number">10</div>
+      <p class="card-sku">UNOM98</p>
+      <h3>Epoxy Uno Marine</h3>
+      <p class="card-subtitle">Epoxy Sumergible Marine</p>
+      <div class="card-specs">
+        <div class="cs"><span class="cs-val">700</span><span class="cs-lbl">kg/cm² comp.</span></div>
+        <div class="cs"><span class="cs-val">600°C</span><span class="cs-lbl">Temp. máx.</span></div>
+        <div class="cs"><span class="cs-val">150</span><span class="cs-lbl">kg/cm² tens.</span></div>
+      </div>
+      <span class="card-finish">Azul · 98g · Sumergible</span>
+    </div>
+
+    <div class="product-card">
+      <div class="card-number">11</div>
+      <p class="card-sku">UNOIG98</p>
+      <h3>Epoxy Uno Plásticos Rígidos</h3>
+      <p class="card-subtitle">Epoxy Plásticos Rígidos</p>
+      <div class="card-specs">
+        <div class="cs"><span class="cs-val">400</span><span class="cs-lbl">kg/cm² comp.</span></div>
+        <div class="cs"><span class="cs-val">400°C</span><span class="cs-lbl">Temp. máx.</span></div>
+        <div class="cs"><span class="cs-val">180</span><span class="cs-lbl">kg/cm² tens.</span></div>
+      </div>
+      <span class="card-finish">Pasta lechosa · 98g</span>
+    </div>
+
+    <div class="product-card">
+      <div class="card-number">12</div>
+      <p class="card-sku">UNOCO98</p>
+      <h3>Epoxy Uno Cobre</h3>
+      <p class="card-subtitle">Cobre Plástico Epoxy</p>
+      <div class="card-specs">
+        <div class="cs"><span class="cs-val">400</span><span class="cs-lbl">kg/cm² comp.</span></div>
+        <div class="cs"><span class="cs-val">400°C</span><span class="cs-lbl">Temp. máx.</span></div>
+        <div class="cs"><span class="cs-val">180</span><span class="cs-lbl">kg/cm² tens.</span></div>
+      </div>
+      <span class="card-finish">Cobre · 98g</span>
+    </div>
+
+    <div class="product-card">
+      <div class="card-number">13</div>
+      <p class="card-sku">UNOAL98</p>
+      <h3>Epoxy Uno Aluminio</h3>
+      <p class="card-subtitle">Aluminio Plástico Epoxy</p>
+      <div class="card-specs">
+        <div class="cs"><span class="cs-val">400</span><span class="cs-lbl">kg/cm² comp.</span></div>
+        <div class="cs"><span class="cs-val">400°C</span><span class="cs-lbl">Temp. máx.</span></div>
+        <div class="cs"><span class="cs-val">180</span><span class="cs-lbl">kg/cm² tens.</span></div>
+      </div>
+      <span class="card-finish">Aluminio · 98g</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="page-footer">
+  <a href="index.html"><img src="https://cdn.shopify.com/s/files/1/0829/6877/2900/files/LOGO_FUSION_EPOXY_W_430x.png?v=1772657301" alt="Fusion Epoxy"></a>
+  <p>© 2025 Fusion Epoxy® — La pura química. Todos los derechos reservados.</p>
+</div>
+
+</body>
+</html>
